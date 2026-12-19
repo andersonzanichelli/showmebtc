@@ -1,0 +1,98 @@
+:root {
+  --bg-color: rgba(18, 18, 18, 0.85);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --text-primary: #f0f0f0;
+  --text-secondary: #909090;
+  --font-family: ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --status-ok: #10b981;
+  --status-stale: #f59e0b;
+  --status-error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.widget-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 14px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: grab;
+  transition: opacity 0.3s ease;
+}
+
+.widget-container:active {
+  cursor: grabbing;
+}
+
+.widget-container.stale {
+  opacity: 0.75;
+}
+
+.widget-container.error {
+  opacity: 0.55;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.25;
+}
+
+.primary-row {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.secondary-row {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--status-ok);
+  box-shadow: 0 0 6px var(--status-ok);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.status-dot.stale {
+  background-color: var(--status-stale);
+  box-shadow: 0 0 6px var(--status-stale);
+}
+
+.status-dot.error {
+  background-color: var(--status-error);
+  box-shadow: 0 0 6px var(--status-error);
+}
