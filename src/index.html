@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>showmebtc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="widget-root" class="widget-container" data-tauri-drag-region>
+    <div class="row primary-row" data-tauri-drag-region>
+      <span class="value" id="sat-usd-value" data-tauri-drag-region>--- sat/USD</span>
+      <span class="status-dot" id="status-dot" title="Status: Loading"></span>
+    </div>
+    <div class="row secondary-row" data-tauri-drag-region>
+      <span class="value" id="btc-price-value" data-tauri-drag-region>$---</span>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
